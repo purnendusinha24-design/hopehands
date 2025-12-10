@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HopeHands — NGO & Charity</title>
+  <meta name="description" content="HopeHands - Empowering communities through education, healthcare & hope.">
+  <style>
+    :root{
+      --accent:#0b84ff;
+      --accent-2:#ff7a18;
+      --bg:#f7f9fc;
+      --dark:#0b1220;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --radius:12px;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f5f8fb 0%,#ffffff 100%);color:var(--dark);-webkit-font-smoothing:antialiased}
+    header{background:transparent;position:sticky;top:0;z-index:50;padding:18px 28px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--dark);text-decoration:none;font-weight:600}
+    .btn{background:var(--accent);color:white;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 8px 20px rgba(11,132,255,0.12)}
+    .btn.secondary{background:transparent;border:2px solid rgba(11,132,255,0.12);color:var(--dark)}
+    .container{max-width:1100px;margin:40px auto;padding:0 20px}
+
+    /* Layout */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .hero-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 12px 40px rgba(11,18,32,0.06)}
+    h1{font-size:32px;margin:0 0 12px;line-height:1.05}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .kpis{display:flex;gap:18px;margin-top:10px}
+    .kpi{background:linear-gradient(90deg,rgba(11,132,255,0.06),rgba(255,122,24,0.03));padding:14px;border-radius:10px;text-align:center;flex:1}
+    .kpi strong{display:block;font-size:20px}
+
+    /* Cards / grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(11,18,32,0.04)}
+    .card h3{margin:0 0 8px}
+    .card p{margin:0;color:var(--muted)}
+    .thumb{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+
+    /* Impact & Volunteer */
+    .impact{display:flex;flex-direction:column;gap:18px}
+    .timeline{background:linear-gradient(90deg,#fff 0,#fff 100%);padding:18px;border-radius:12px}
+
+    footer{margin-top:40px;padding:28px 0;color:var(--muted);font-size:14px}
+
+    /* Sticky donate button */
+    .sticky-donate{position:fixed;top:22px;right:22px;z-index:9999;padding:12px 18px;border-radius:999px;font-weight:700;box-shadow:0 8px 28px rgba(11,18,32,0.15);background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:none}
+
+    /* Forms */
+    form{display:flex;flex-direction:column;gap:12px}
+    input[type=text],input[type=email],textarea,select{padding:12px;border:1px solid #e6e9ef;border-radius:8px;font-size:15px}
+    label{font-weight:600;font-size:14px}
+    .amounts{display:flex;gap:8px;flex-wrap:wrap}
+    .amounts button{border-radius:8px;padding:10px 12px;border:1px solid #e9eef8;background:white;cursor:pointer}
+    .amounts button.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:none}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+      header{padding:12px}
+    }
+
+    /* Accessible focus */
+    a:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid rgba(11,132,255,0.12);outline-offset:2px}
+
+  </style>
+</head>
+<body>
+  <button class="sticky-donate" id="stickyDonate">Donate</button>
+  <header class="container">
+    <div class="brand">
+      <div class="logo">HH</div>
+      <div>
+        <div style="font-weight:800">HopeHands</div>
+        <div style="font-size:13px;color:var(--muted)">Empowering communities</div>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#donate">Donate</a>
+      <a href="#volunteer">Volunteer</a>
+      <a href="#impact">Impact</a>
+      <a href="#contact">Contact</a>
+      <a href="#legal">Legal</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn" href="#donate">Donate</a>
+      <a class="btn secondary" href="#volunteer">Volunteer</a>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <!-- HOME -->
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Empowering communities through education, healthcare & hope.</h1>
+        <p class="lead">We mobilize volunteers and donations to deliver essential services in underserved areas. Join us — every contribution matters.</p>
+        <div style="display:flex;gap:12px">
+          <a class="btn" href="#donate">Donate now</a>
+          <a class="btn secondary" href="#volunteer">Become a volunteer</a>
+        </div>
+
+        <div class="kpis" aria-hidden="false">
+          <div class="kpi"><strong>2,000+</strong><span style="color:var(--muted)">Meals served</span></div>
+          <div class="kpi"><strong>15</strong><span style="color:var(--muted)">Villages reached</span></div>
+          <div class="kpi"><strong>500+</strong><span style="color:var(--muted)">Volunteers engaged</span></div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <h3 style="margin:0 0 8px">Featured projects</h3>
+          <div class="grid">
+            <div class="card">
+              <img class="thumb" src="https://images.pexels.com/photos/4145193/pexels-photo-4145193.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Children studying">
+              <h3>Education for All</h3>
+              <p>Support classes, books, and community tutors for kids aged 6–14.</p>
+              <div style="margin-top:12px"><a class="btn" href="#donate" data-cause="education">Donate to Education</a></div>
+            </div>
+            <div class="card">
+              <img class="thumb" src="https://images.pexels.com/photos/532528/pexels-photo-532528.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Medical camp">
+              <h3>Mobile Health Camps</h3>
+              <p>Free checkups & medicines brought to remote villages.</p>
+              <div style="margin-top:12px"><a class="btn" href="#donate" data-cause="health">Donate to Health</a></div>
+            </div>
+            <div class="card">
+              <img class="thumb" src="https://images.pexels.com/photos/374023/pexels-photo-374023.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Clean water project">
+              <h3>Clean Water Initiative</h3>
+              <p>Install and maintain community water points.</p>
+              <div style="margin-top:12px"><a class="btn" href="#donate" data-cause="water">Donate to Water</a></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside style="padding:8px;border-radius:12px;background:linear-gradient(180deg,#fff,#f8fbff);height:100%">
+        <div style="padding:18px;border-radius:12px;">
+          <h3 style="margin-top:0">Quick Donate</h3>
+          <p style="color:var(--muted);margin-top:0">Give securely via Stripe / Razorpay. (Demo uses mock gateway.)</p>
+
+          <form id="donateForm" class="card" aria-labelledby="donateHeading">
+            <h3 id="donateHeading">Donate</h3>
+            <label for="donorName">Full name</label>
+            <input id="donorName" name="name" type="text" placeholder="Your full name" required>
+
+            <label for="donorEmail">Email</label>
+            <input id="donorEmail" name="email" type="email" placeholder="you@example.com" required>
+
+            <label>Amount</label>
+            <div class="amounts" role="radiogroup" aria-label="Donation amounts">
+              <button type="button" class="amt" data-amount="100">₹100</button>
+              <button type="button" class="amt" data-amount="500">₹500</button>
+              <button type="button" class="amt" data-amount="1000">₹1000</button>
+              <button type="button" class="amt" data-amount="other">Custom</button>
+            </div>
+            <input id="customAmount" name="amount" type="text" placeholder="Enter amount in INR" style="display:none">
+
+            <label for="message">Message (optional)</label>
+            <textarea id="message" name="message" rows="3" placeholder="A note for the team (optional)"></textarea>
+
+            <label><input type="checkbox" id="monthly" name="monthly"> Make this a monthly donation</label>
+
+            <button class="btn" id="donateSubmit" type="submit">Donate ₹500</button>
+            <div id="donateResult" role="status" style="color:green;display:none;margin-top:8px"></div>
+          </form>
+
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="margin-top:40px">
+      <h2>About Us</h2>
+      <div class="card" style="padding:18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h3>Our Mission</h3>
+          <p style="color:var(--muted)">HopeHands is dedicated to creating sustainable community programs in education, healthcare, and water access. We partner with local leaders to design solutions that last.</p>
+          <h3 style="margin-top:18px">Our Story</h3>
+          <p style="color:var(--muted)">Founded in 2021 by community activists, HopeHands started as a small volunteer group providing weekend classes. Today we run multiple programs across villages, reaching thousands each year.</p>
+        </div>
+        <div style="min-width:260px">
+          <img src="https://images.pexels.com/photos/4145193/pexels-photo-4145193.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="mission" style="width:100%;border-radius:12px;object-fit:cover">
+        </div>
+
+        <h3 style="width:100%;margin-top:18px">Team</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;width:100%">
+          <div style="min-width:160px" class="card"><img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=1" alt="Priya" style="width:100%;height:140px;object-fit:cover;border-radius:8px"><strong>Priya Sharma</strong><div style="color:var(--muted)">Founder & Director</div></div>
+          <div style="min-width:160px" class="card"><img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=1" alt="Dr Arjun" style="width:100%;height:140px;object-fit:cover;border-radius:8px"><strong>Dr. Arjun Mehta</strong><div style="color:var(--muted)">Medical Lead</div></div>
+          <div style="min-width:160px" class="card"><img src="https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=1" alt="Ravi" style="width:100%;height:140px;object-fit:cover;border-radius:8px"><strong>Ravi Patel</strong><div style="color:var(--muted)">Operations</div></div>
+        </div>
+
+        <h3 style="margin-top:18px;width:100%">Registration</h3>
+        <p style="color:var(--muted)">HopeHands is registered under NGO Act, Reg. No: AA123456. Annual reports available in the Legal section.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS / CAUSES -->
+    <section id="projects" style="margin-top:40px">
+      <h2>Projects & Causes</h2>
+      <p style="color:var(--muted)">We focus on measurable impact through targeted campaigns.</p>
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <img class="thumb" src="https://images.pexels.com/photos/4145193/pexels-photo-4145193.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&dpr=1" alt="education project">
+          <h3>Education for All</h3>
+          <p>Local tutors, after-school classes, scholarships and school supplies.</p>
+        </div>
+        <div class="card">
+          <img class="thumb" src="https://images.pexels.com/photos/532528/pexels-photo-532528.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&dpr=1" alt="health camps">
+          <h3>Mobile Health Camps</h3>
+          <p>Medical camps, screenings and telemedicine support in remote locations.</p>
+        </div>
+        <div class="card">
+          <img class="thumb" src="https://images.pexels.com/photos/374023/pexels-photo-374023.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&dpr=1" alt="water">
+          <h3>Clean Water Initiative</h3>
+          <p>Community water points, maintenance training and hygiene awareness.</p>
+        </div>
+        <div class="card">
+          <img class="thumb" src="https://images.pexels.com/photos/3825461/pexels-photo-3825461.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&dpr=1" alt="women livelihood">
+          <h3>Women & Livelihood</h3>
+          <p>Skill training and micro-grants for women entrepreneurs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED DONATE PAGE -->
+    <section id="donate" style="margin-top:40px">
+      <h2>Donate</h2>
+      <p style="color:var(--muted)">Your gift supports urgent programs and sustainable projects. We use secure payment gateways (Stripe / Razorpay). This demo uses a mock processor.</p>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+        <div class="card">
+          <h3>Make a donation</h3>
+          <p style="color:var(--muted)">Choose an amount or enter a custom amount. For recurring support, select monthly.</p>
+          <!-- Reuse the donate form for the page -->
+          <form id="donateFormFull">
+            <label for="dname">Full name</label>
+            <input id="dname" type="text" required>
+            <label for="demail">Email</label>
+            <input id="demail" type="email" required>
+            <label for="damount">Amount (INR)</label>
+            <input id="damount" type="text" placeholder="e.g., 500" required>
+            <label for="dpurpose">I want to donate towards</label>
+            <select id="dpurpose">
+              <option value="general">General Fund</option>
+              <option value="education">Education for All</option>
+              <option value="health">Mobile Health Camps</option>
+              <option value="water">Clean Water Initiative</option>
+            </select>
+            <label><input type="checkbox" id="dmonthly"> Make this a monthly donation</label>
+            <button class="btn" type="submit">Donate</button>
+            <div id="donateFullResult" role="status" style="color:green;display:none;margin-top:8px"></div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h3 style="margin-top:0">Payment security</h3>
+          <p style="color:var(--muted)">We recommend integrating Stripe or Razorpay. On production, replace the mock submission with real gateway code and ensure PCI compliance.</p>
+          <h4 style="margin-top:12px">Donation receipt</h4>
+          <p style="color:var(--muted)">All donors receive emailed receipts with donation details for tax purposes where applicable.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VOLUNTEER -->
+    <section id="volunteer" style="margin-top:40px">
+      <h2>Volunteer</h2>
+      <p style="color:var(--muted)">Join our team — roles include teaching, medical support, logistics & events.</p>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+        <div>
+          <p style="margin-top:0">Fill the form to apply as a volunteer. We'll reach out with next steps.</p>
+          <form id="volunteerForm" class="card">
+            <label for="vname">Full name</label>
+            <input id="vname" name="vname" type="text" required>
+
+            <label for="vemail">Email</label>
+            <input id="vemail" name="vemail" type="email" required>
+
+            <label for="vphone">Phone</label>
+            <input id="vphone" name="vphone" type="text" required>
+
+            <label for="role">Role interested in</label>
+            <select id="role" name="role">
+              <option>Teaching</option>
+              <option>Medical</option>
+              <option>Logistics</option>
+              <option>Events</option>
+            </select>
+
+            <label for="avail">Availability / Notes</label>
+            <textarea id="avail" name="avail" rows="3"></textarea>
+
+            <label style="font-size:13px"><input type="checkbox" id="consent"> I agree to be contacted by HopeHands.</label>
+
+            <button type="submit" class="btn">Sign up to volunteer</button>
+            <div id="volResult" role="status" style="color:green;display:none;margin-top:8px"></div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="volunteers" style="width:100%;border-radius:8px;object-fit:cover;margin-bottom:12px">
+          <h3 style="margin-top:0">Why volunteer?</h3>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Hands-on community work</li>
+            <li>Training & support provided</li>
+            <li>Flexible schedules</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" style="margin-top:40px">
+      <h2>Impact</h2>
+      <div class="impact">
+        <div class="timeline card">
+          <strong>2021</strong> – Organization founded. First education program launched in 3 villages.
+        </div>
+        <div class="timeline card">
+          <strong>2022</strong> – 500+ volunteers onboarded; mobile health camps reached 8,000 people.
+        </div>
+        <div class="timeline card">
+          <strong>2024</strong> – Clean water projects completed in 5 villages.</div>
+        <div class="card">
+          <img src="https://images.pexels.com/photos/374023/pexels-photo-374023.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&dpr=1" alt="water impact" style="width:100%;border-radius:8px;object-fit:cover;margin-bottom:10px">
+          <h3>Testimonials</h3>
+          <blockquote style="color:var(--muted)">"HopeHands enabled my children to go to school and improved our access to healthcare." — Asha, village beneficiary</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:40px">
+      <h2>Contact</h2>
+      <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div>
+          <strong>HopeHands</strong>
+          <div style="color:var(--muted);margin-top:6px">Reg. No: AA123456 | GST: 12ABCDE3456F7Z8</div>
+          <div style="margin-top:8px;color:var(--muted)">Email: hello@hopehands.org</div>
+          <div style="color:var(--muted)">Phone: +91 98765 43210</div>
+        </div>
+        <div style="flex:1;min-width:260px">
+          <form id="contactForm">
+            <label for="cname">Your name</label>
+            <input id="cname" type="text">
+            <label for="cemail">Email</label>
+            <input id="cemail" type="email">
+            <label for="cmsg">Message</label>
+            <textarea id="cmsg" rows="3"></textarea>
+            <button class="btn" type="submit">Send message</button>
+            <div id="contactResult" role="status" style="color:green;display:none;margin-top:8px"></div>
+          </form>
+          <div style="margin-top:12px">
+            <img src="https://images.pexels.com/photos/261187/pexels-photo-261187.jpeg?auto=compress&cs=tinysrgb&w=800&h=400&dpr=1" alt="map placeholder" style="width:100%;border-radius:8px;object-fit:cover;margin-top:12px">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGAL: Privacy, Terms, Annual Report -->
+    <section id="legal" style="margin-top:40px">
+      <h2>Legal & Reports</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:12px">
+        <div class="card">
+          <h3>Privacy Policy</h3>
+          <p style="color:var(--muted)">We collect minimal donor information for receipts and legal compliance. We never sell personal data. Full policy available here.</p>
+          <a href="#privacy" class="btn secondary">Read privacy policy</a>
+        </div>
+        <div class="card">
+          <h3>Terms</h3>
+          <p style="color:var(--muted)">Terms of service, donation terms, and volunteer agreements.</p>
+          <a href="#terms" class="btn secondary">Read terms</a>
+        </div>
+        <div class="card">
+          <h3>Annual Report</h3>
+          <p style="color:var(--muted)">Download our latest annual report and financials for transparency.</p>
+          <a href="#report" class="btn secondary">View report</a>
+        </div>
+      </div>
+
+      <div id="privacy" class="card" style="margin-top:18px;padding:16px">
+        <h3>Privacy Policy (summary)</h3>
+        <p style="color:var(--muted)">We collect name, email, donation amount, and optional message to process donations and send receipts. Data is stored securely and retained for up to 7 years for accounting. Donor requests for deletion can be made via hello@hopehands.org.</p>
+      </div>
+
+      <div id="terms" class="card" style="margin-top:18px;padding:16px">
+        <h3>Terms of Use (summary)</h3>
+        <p style="color:var(--muted)">By using this site you agree to our donation processing terms. Donations are non-refundable except under exceptional circumstances. Volunteers agree to abide by our code of conduct.</p>
+      </div>
+
+      <div id="report" class="card" style="margin-top:18px;padding:16px">
+        <h3>Annual Report</h3>
+        <p style="color:var(--muted)">Latest report: FY 2024 — Downloads available as PDF (placeholder links).</p>
+        <ul style="color:var(--muted)"><li><a href="#" aria-label="Download annual report">Annual Report (PDF)</a></li><li><a href="#">Financial Statement (PDF)</a></li></ul>
+      </div>
+
+    </section>
+
+    <footer>
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div>&copy; <strong>HopeHands</strong> — Building stronger communities. Registration number: AA123456</div>
+        <div style="color:var(--muted)">Privacy · Terms · Annual Report</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Sticky donate opens donate section
+    document.getElementById('stickyDonate').addEventListener('click',function(){
+      location.hash = 'donate';
+      setTimeout(()=>{ const el=document.getElementById('dname') || document.getElementById('donorName'); if(el) el.focus(); },200);
+    });
+
+    // Amount buttons logic (home quick donate)
+    const amtButtons = document.querySelectorAll('.amt');
+    const customInput = document.getElementById('customAmount');
+    const donateSubmit = document.getElementById('donateSubmit');
+    if(amtButtons){
+      amtButtons.forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          amtButtons.forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          const a = btn.dataset.amount;
+          if(a==='other'){
+            customInput.style.display='block';
+            customInput.focus();
+            donateSubmit.textContent = 'Donate';
+          } else {
+            customInput.style.display='none';
+            donateSubmit.textContent = 'Donate ₹' + a;
+          }
+        })
+      })
+    }
+
+    // Mock donate form submission (quick)
+    const dform = document.getElementById('donateForm');
+    if(dform){
+      dform.addEventListener('submit',function(e){
+        e.preventDefault();
+        const name = document.getElementById('donorName').value.trim();
+        const email = document.getElementById('donorEmail').value.trim();
+        let amount = '';
+        const active = document.querySelector('.amt.active');
+        if(active){ amount = active.dataset.amount === 'other' ? customInput.value : active.dataset.amount; }
+        if(!amount || isNaN(amount)){ alert('Please select or enter a valid amount.'); return; }
+        donateSubmit.disabled = true; donateSubmit.textContent = 'Processing...';
+        setTimeout(()=>{ donateSubmit.disabled = false; donateSubmit.textContent = 'Donate'; const res = document.getElementById('donateResult'); res.style.display='block'; res.textContent = `Thank you ${name || ''}! Your donation of ₹${amount} was received (mock). A receipt will be emailed to ${email || 'your email'}.`; dform.reset(); document.querySelectorAll('.amt').forEach(b=>b.classList.remove('active')); if(customInput) customInput.style.display='none'; },1200);
+      });
+    }
+
+    // Full donate page form
+    const donateFull = document.getElementById('donateFormFull');
+    if(donateFull){
+      donateFull.addEventListener('submit',function(e){
+        e.preventDefault();
+        const name = document.getElementById('dname').value.trim();
+        const email = document.getElementById('demail').value.trim();
+        const amount = document.getElementById('damount').value.trim();
+        if(!name||!email||!amount||isNaN(amount)){ alert('Please fill name, email and a valid amount.'); return; }
+        const btn=this.querySelector('button'); btn.disabled=true; btn.textContent='Processing...';
+        setTimeout(()=>{ btn.disabled=false; btn.textContent='Donate'; const r=document.getElementById('donateFullResult'); r.style.display='block'; r.textContent=`Thanks ${name}! Mock donation of ₹${amount} received. Receipt will be sent to ${email}.`; this.reset(); },1200);
+      });
+    }
+
+    // Volunteer form
+    const volForm = document.getElementById('volunteerForm');
+    if(volForm){
+      volForm.addEventListener('submit',function(e){
+        e.preventDefault();
+        const name = document.getElementById('vname').value.trim();
+        const email = document.getElementById('vemail').value.trim();
+        if(!name || !email){ alert('Please fill required fields'); return; }
+        const btn = this.querySelector('button[type="submit"]');
+        btn.disabled=true; btn.textContent='Sending...';
+        setTimeout(()=>{ btn.disabled=false; btn.textContent='Sign up to volunteer'; const el = document.getElementById('volResult'); el.style.display='block'; el.textContent = `Thanks ${name}! We'll email ${email} with next steps.`; this.reset(); },900);
+      });
+    }
+
+    // Contact form
+    const cform = document.getElementById('contactForm');
+    if(cform){
+      cform.addEventListener('submit',function(e){
+        e.preventDefault();
+        const btn=this.querySelector('button'); btn.disabled=true; btn.textContent='Sending...';
+        setTimeout(()=>{btn.disabled=false; btn.textContent='Send message'; const r=document.getElementById('contactResult'); r.style.display='block'; r.textContent='Message sent! We will respond within 48 hours.'; this.reset();},800);
+      });
+    }
+
+    // Deep-link focus handler
+    if(location.hash){
+      const id = location.hash.replace('#','');
+      const el = document.getElementById(id);
+      if(el) setTimeout(()=>{ el.scrollIntoView({behavior:'smooth'}); const focusable = el.querySelector('input,select,textarea,button,a'); if(focusable) focusable.focus(); },200);
+    }
+  </script>
+</body>
+</html>
